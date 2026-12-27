@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <!-- folder back -->
+  <path d="M2 7h10l2 3h16v3H2Z" fill="#c98a1e" stroke="#111" stroke-width="1.6"/>
+  <!-- folder front -->
+  <path d="M2 11h28v15a1.5 1.5 0 0 1-1.5 1.5h-25A1.5 1.5 0 0 1 2 26Z" fill="#f5b93c" stroke="#111" stroke-width="1.6"/>
+  <!-- leaf -->
+  <path d="M16 24v-6" stroke="#2c4436" stroke-width="1.6"/>
+  <path d="M16 19c-3.4-.6-4.8-2.4-4.8-5.2 2.8 0 4.8 2 4.8 5.2Z" fill="#5d8a6e" stroke="#111" stroke-width="1"/>
+  <path d="M16 17.4c3.4-.6 4.8-2.4 4.8-5.2-2.8 0-4.8 2-4.8 5.2Z" fill="#5d8a6e" stroke="#111" stroke-width="1"/>
+</svg>

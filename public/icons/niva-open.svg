@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <!-- open folder back -->
+  <path d="M2 7h10l2 3h14v3H2Z" fill="#c98a1e" stroke="#111" stroke-width="1.6"/>
+  <!-- lid flipped open -->
+  <path d="M2 11h13l-3-4H2Z" fill="#de9e2a" stroke="#111" stroke-width="1.6"/>
+  <!-- plant rising out of the open folder -->
+  <path d="M16 22v-7" stroke="#2c4436" stroke-width="1.8"/>
+  <path d="M16 17c-4-.7-5.6-2.8-5.6-6 3.2 0 5.6 2.3 5.6 6Z" fill="#5d8a6e" stroke="#111" stroke-width="1.1"/>
+  <path d="M16 15c4-.7 5.6-2.8 5.6-6-3.2 0-5.6 2.3-5.6 6Z" fill="#5d8a6e" stroke="#111" stroke-width="1.1"/>
+  <circle cx="16" cy="8" r="1.8" fill="#e2b83f" stroke="#111" stroke-width="1"/>
+  <!-- folder front lowered -->
+  <path d="M2 14h28v12a1.5 1.5 0 0 1-1.5 1.5h-25A1.5 1.5 0 0 1 2 26Z" fill="#f5b93c" stroke="#111" stroke-width="1.6"/>
+</svg>

@@ -1,26 +1,469 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* SHALLY OS — Windows XP x Y2K Scrapbook.
+   * 75% authentic XP (blue title bars, beige window faces, green Start,
+   * Bliss-style hills) + 25% scrapbook (doodles, stickers, popups).
+   * Charcoal ink, cream paper, Windows blue, grass green. */
+
+  --background: #5a9be0;
+  --background-secondary: #c0c0c0;
+  --desktop-foreground: #ffffff;
+  --desktop-muted: #dbe8fb;
+
+  --surface: #fffcf4;
+  --elevated: #dfdfdf;
+  --well: #ffffff;
+  --foreground: #1f2430;
+  --muted: #4d5566;
+  --subtle: #7a8190;
+
+  --bevel-highlight: #ffffff;
+  --bevel-light: #f4f2e8;
+  --bevel-shadow: #aca899;
+  --bevel-deep: #003c74;
+  --bevel-dark: #aca899;
+
+  --border: #404040;
+  --border-active: #0831d9;
+  --accent: #0b5fd8;
+  --tan: #a28a68;
+  --accent-foreground: #ffffff;
+  --focus-ring: #1f2430;
+
+  /* Menus / selection: classic XP selection blue */
+  --titlebar-active: #316ac5;
+  --titlebar-active-end: #316ac5;
+  --titlebar-active-foreground: #ffffff;
+  --titlebar-inactive: #7a96df;
+  --titlebar-inactive-end: #7a96df;
+  --titlebar-inactive-foreground: #e8eefc;
+
+  /* Y2K Accent Palette */
+  --y2k-purple-primary: #a855f7;
+  --y2k-purple-light: #c084fc;
+  --y2k-cyan-primary: #38bdf8;
+  --y2k-cyan-deep: #06b6d4;
+  --y2k-green-terminal: #22c55e;
+  --y2k-green-emerald: #10b981;
+  --y2k-magenta-neon: #f43f5e;
+  --y2k-magenta-pink: #ec4899;
+  --y2k-yellow-retro: #facc15;
+  --y2k-amber-retro: #f59e0b;
+  --y2k-obsidian-dark: #1e1e24;
+  --y2k-obsidian-deep: #09090b;
+  --y2k-clippy: #ffffe1;
+
+  /* Legacy aliases for compatibility */
+  --accent-olive: #10b981;
+  --accent-dark: #000080;
+  --cobalt: #0b5fd8;
+  --yellow: #facc15;
+  --purple: #a855f7;
+  --gray-soft: #c0c0c0;
+  --highlight: #ffffff;
+  --alert: #f43f5e;
+  --status-positive: #3c9a3c;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-desktop-foreground: var(--desktop-foreground);
+  --color-desktop-muted: var(--desktop-muted);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-well: var(--well);
+  --color-border: var(--border);
+  --color-border-active: var(--border-active);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-focus-ring: var(--focus-ring);
+  --color-titlebar-active: var(--titlebar-active);
+  --color-titlebar-active-end: var(--titlebar-active-end);
+  --color-titlebar-active-foreground: var(--titlebar-active-foreground);
+  --color-titlebar-inactive: var(--titlebar-inactive);
+  --color-titlebar-inactive-end: var(--titlebar-inactive-end);
+  --color-titlebar-inactive-foreground: var(--titlebar-inactive-foreground);
+  --color-y2k-purple: var(--y2k-purple-primary);
+  --color-y2k-cyan: var(--y2k-cyan-primary);
+  --color-y2k-green: var(--y2k-green-terminal);
+  --color-y2k-magenta: var(--y2k-magenta-neon);
+  --color-y2k-yellow: var(--y2k-yellow-retro);
+  --color-y2k-obsidian: var(--y2k-obsidian-dark);
+  --color-y2k-clippy: var(--y2k-clippy);
+  --color-cobalt: var(--cobalt);
+  --color-yellow: var(--yellow);
+  --color-purple: var(--purple);
+  --color-gray-soft: var(--gray-soft);
+  --color-highlight: var(--highlight);
+  --color-alert: var(--alert);
+  --color-status-positive: var(--status-positive);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-serif: var(--font-newsreader);
+  --font-display: var(--font-archivo);
+  --font-hand: var(--font-caveat);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  border-color: var(--border);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/*
+ * Authentic Win95/98 3D Bevels:
+ * Raised: Highlight top/left (#fff), shadow bottom/right (#808080), outer border (#000)
+ * Pressed/Sunken: Inverted for pressed button or recessed textfield/well
+ */
+/* Windows 98 buttons / wells / window frame (square, classic bevels) */
+@utility bevel-raised {
+  border-radius: 0;
+  box-shadow:
+    inset 1px 1px 0 #ffffff,
+    inset -1px -1px 0 #000000,
+    inset 2px 2px 0 #dfdfdf,
+    inset -2px -2px 0 #808080;
+}
+
+@utility bevel-pressed {
+  border-radius: 0;
+  box-shadow:
+    inset 1px 1px 0 #000000,
+    inset -1px -1px 0 #ffffff,
+    inset 2px 2px 0 #808080,
+    inset -2px -2px 0 #dfdfdf;
+}
+
+@utility bevel-sunken {
+  box-shadow:
+    inset 1px 1px 0 #808080,
+    inset -1px -1px 0 #ffffff,
+    inset 2px 2px 0 #000000,
+    inset -2px -2px 0 #dfdfdf;
+}
+
+@utility bevel-window {
+  border-radius: 0;
+  box-shadow:
+    inset 1px 1px 0 #dfdfdf,
+    inset -1px -1px 0 #000000,
+    inset 2px 2px 0 #ffffff,
+    inset -2px -2px 0 #808080,
+    2px 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Classic menu-item highlight: navy fill with white text */
+@utility menu-item {
+  &:hover,
+  &[aria-expanded="true"] {
+    background-color: var(--titlebar-active);
+    color: var(--titlebar-active-foreground);
+  }
+}
+
+/* XP desktop labels: white text with a dark drop shadow */
+@utility label-shadow {
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.9);
+}
+
+@utility icon-selected {
+  background-color: var(--titlebar-active);
+  color: var(--titlebar-active-foreground);
+}
+
+/* Windows 98 title bar gradients */
+@utility titlebar-active-bg {
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+}
+
+@utility titlebar-inactive-bg {
+  background: linear-gradient(90deg, #808080 0%, #b5b5b5 100%);
+}
+
+/* Subtle texture overlay for Windows chrome */
+@utility texture-plastic {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+/* Subtle desktop dither / grain overlay */
+@utility texture-desktop {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+/*
+ * Desktop wallpaper: flat classic teal (per the primary reference).
+ * Class kept as a markup hook.
+ */
+.desktop-grid {
+  background-image: none;
+}
+/* Very faint scanlines — kept for reference, no longer applied by default. */
+.crt-overlay {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.035) 0px,
+    rgba(0, 0, 0, 0.035) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/*
+ * Classic scrollbars.
+ */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--background-secondary) var(--elevated);
+}
+
+*::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--elevated);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--background-secondary);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: inset -1px -1px var(--border), inset 1px 1px var(--bevel-light);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--subtle);
+}
+
+/* Mechanical stepped loading bar for program splash screens. */
+@keyframes shally-load {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * SHALLY OS 1.0 — Curved-glass surface.
+ *
+ * The interface reads as if printed beneath a barely-curved sheet of glass:
+ * soft edge falloff (light pooling at the center, gently darkening toward
+ * the corners), one faint diagonal reflection, and the same fine paper grain
+ * the rest of the identity uses. ELEGANT AND BARELY NOTICEABLE — no bezel,
+ * no scanlines, no RGB separation, no flicker, no TV frame.
+ *
+ * `.glass-screen-content` carries a 3D transform on purpose: it becomes the
+ * containing block for `position: fixed` descendants (boot screen,
+ * maximized windows, context menus), keeping them inside the surface.
+ * Pointer coordinates go through `toScreenCoords()` (lib/crt/screen.ts).
+ */
+
+.glass-root {
+  height: 100dvh;
+  width: 100%;
+}
+
+.glass-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  /* Barely-curved corners — felt more than seen. */
+  border-radius: 14px;
+}
+
+.glass-screen-content {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(0); /* containing block for fixed descendants */
+}
+
+.glass-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Curvature: light pools toward the optical center, falls off at the edges
+ * and corners — the essence of a curved surface, nothing more. */
+.glass-curvature {
+  z-index: 80;
+  background:
+    radial-gradient(
+      120% 105% at 50% 42%,
+      rgba(255, 252, 240, 0.05) 0%,
+      rgba(255, 252, 240, 0.015) 45%,
+      transparent 66%,
+      rgba(26, 22, 16, 0.16) 100%
+    );
+}
+
+/* Gentle edge falloff — a whisper of depth at the rims only. */
+.glass-edge {
+  z-index: 81;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 240, 0.10),
+    inset 0 -1px 0 rgba(26, 22, 16, 0.14),
+    inset 1px 0 0 rgba(255, 252, 240, 0.05),
+    inset -1px 0 0 rgba(26, 22, 16, 0.08);
+}
+
+/* Fine paper grain — the SAME grain the rest of the identity uses. */
+.glass-grain {
+  z-index: 82;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.05'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* One faint diagonal reflection from the upper-left. */
+.glass-reflection {
+  z-index: 83;
+  background: linear-gradient(
+    112deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.02) 12%,
+    transparent 24%,
+    transparent 100%
+  );
+}
+
+/* Soft center glow — replaces the phosphor bloom; reads as glass, not tube. */
+.glass-glow {
+  z-index: 84;
+  background: radial-gradient(
+    95% 85% at 50% 42%,
+    rgba(255, 252, 240, 0.045) 0%,
+    rgba(255, 252, 240, 0.015) 40%,
+    transparent 65%
+  );
+}
+
+/*
+ * CRT monitor effect (user reference: a photographed CRT desktop).
+ * Fine vertical RGB aperture-grille stripes + horizontal scanlines over the
+ * whole screen, a touch of focus softness and saturation, stronger corner
+ * falloff. Static (no flicker/animation). Toggle: Settings → Display, stored
+ * as html[data-crt="on|off"].
+ */
+.glass-crt {
+  z-index: 79;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(255, 40, 40, 0.07) 0px,
+      rgba(255, 40, 40, 0.07) 1px,
+      rgba(40, 255, 40, 0.05) 1px,
+      rgba(40, 255, 40, 0.05) 2px,
+      rgba(60, 60, 255, 0.07) 2px,
+      rgba(60, 60, 255, 0.07) 3px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.17) 0px,
+      rgba(0, 0, 0, 0.17) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 55%,
+      rgba(0, 0, 0, 0.22) 100%
+    );
+}
+
+html[data-crt="off"] .glass-crt {
+  display: none;
+}
+
+html:not([data-crt="off"]) .glass-screen-content {
+  filter: blur(0.3px) saturate(1.15) contrast(1.04);
+}
+
+/* Windows 98 chrome (taskbar, Start menu, task buttons): square classic bevels */
+@utility bevel98-raised {
+  box-shadow:
+    inset 1px 1px 0 #ffffff,
+    inset -1px -1px 0 #000000,
+    inset 2px 2px 0 #dfdfdf,
+    inset -2px -2px 0 #808080;
+}
+
+@utility bevel98-pressed {
+  box-shadow:
+    inset 1px 1px 0 #000000,
+    inset -1px -1px 0 #ffffff,
+    inset 2px 2px 0 #808080,
+    inset -2px -2px 0 #dfdfdf;
+}
+
+@utility bevel98-sunken {
+  box-shadow:
+    inset 1px 1px 0 #808080,
+    inset -1px -1px 0 #ffffff;
+}
+
+/* PRD book: a leaf turning over the spine. */
+
+/* ---- The portfolio book (/book) ---- */
+.book-table {
+  background: radial-gradient(ellipse at 50% 30%, #6b5a48 0%, #3a2f26 55%, #221b16 100%);
+}
+.book-paper {
+  background-color: #f8f2e4;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.book-cloth {
+  background-color: var(--cloth, #35423a);
+  background-image:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.09), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px);
+}
+.book-edges {
+  background: repeating-linear-gradient(90deg, #efe5cd 0 1px, #c3b291 1px 2px);
+}
+@keyframes book-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+.book-float {
+  animation: book-float 5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-float { animation: none; }
 }
