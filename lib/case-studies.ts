@@ -51,7 +51,6 @@ export const CASE_STUDIES: CaseStudyCard[] = [
     deck: "/case-studies/souly-deck.pdf",
     title: "Souly AI",
     links: [
-      ["Architecture Documentation", "https://github.com/ShallyUjjwal/souly/blob/main/docs/architecture/ARCHITECTURE.md"],
       ["AI Evaluation Documentation", "https://github.com/ShallyUjjwal/souly/blob/main/docs/testing/EVALUATION.md"],
       ["GitHub Repository", "https://github.com/ShallyUjjwal/souly"],
     ],
@@ -63,6 +62,7 @@ export const CASE_STUDIES: CaseStudyCard[] = [
     tags: ["SQL", "LLM", "Evaluation"],
     cover: { bg: "#4b3a7a", ink: "#f4efff", accent: "#7fd4ff" },
     page: "/projects/souly",
+    live: "https://souly-frontend-5xo2.onrender.com",
   },
   {
     id: "eldercare",
