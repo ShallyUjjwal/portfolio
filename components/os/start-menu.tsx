@@ -11,6 +11,7 @@ import { AppIcon } from "./illustrations";
 
 const MENU_ITEMS: { id: WindowId; label: string }[] = [
   { id: "work", label: "Case Studies" },
+  { id: "side-projects", label: "Side Projects" },
   { id: "skills", label: "Skills" },
   { id: "project-niva", label: "NIVA" },
   { id: "project-souly", label: "SOULY" },

@@ -4,7 +4,7 @@ import type { CaseSectionKey } from "@/lib/case-study-sections";
  * Case pages for the analysis and strategy work. Every line comes from
  * Shally's own decks and teardown notes; practice and conceptual work says so.
  */
-export type AnalysisId = "freebuff" | "swiggy" | "duolingo" | "ugly";
+export type AnalysisId = "freebuff" | "swiggy" | "duolingo" | "ugly" | "languagetest";
 
 export const ANALYSIS_COPY: Record<AnalysisId, Partial<Record<CaseSectionKey, string>>> = {
   freebuff: {
@@ -71,6 +71,26 @@ export const ANALYSIS_COPY: Record<AnalysisId, Partial<Record<CaseSectionKey, st
     future:
       "The next step is to validate willingness to pay and test whether the refillable case can be manufactured at a viable cost.\n\nPackaging economics are a critical risk: early estimates suggest the compact's gross margin could range from approximately 59% to 8%, depending on case cost.\n\nBefore launch, the concept needs customer validation, supplier quotations, cost modelling and a small-batch feasibility test.",
   },
+  languagetest: {
+    overview:
+      "LanguageTest is a proposed AI-powered language assessment and learning platform that helps people understand their language proficiency, identify areas for improvement and practise with personalised feedback.\n\nThe initial product focuses on all four IELTS skills: Listening, Reading, Writing and Speaking. Its central idea is to go beyond scores and corrections by helping learners understand recurring mistakes, work on them and track whether they improve.\n\nThe long-term vision is multilingual. IELTS provides the initial use case through which the core assessment and coaching experience can be explored and validated.\n\n- Role: Product Manager (independent project)\n- Stage: Concept exploration. Nothing is built.\n- Evidence: The data and app reviews are real. The interviews were simulated with AI.\n\n### Product Vision\n\nTo make language assessment and improvement accessible to everyone, regardless of the language they speak or want to learn.",
+    problem:
+      "Many learners practise without knowing why they make mistakes, which skill needs work, or what to do next.\n\nMy starting hypotheses:\n\n- It is difficult to identify your own weaknesses across different language skills.\n- Personalised feedback can be slow, costly or difficult to understand.\n- A score alone does not explain what needs to change.\n- Learners struggle to understand whether they are improving between practice sessions.\n\nThese hypotheses have not been confirmed with real learners.",
+    research:
+      "- My first idea was not unique: At least five small tools already say they track repeated mistakes. None of the AI-first tools I compared publishes proof that its scores are accurate.\n- Accuracy is a real complaint: Of 128 app reviews describing a problem, 17 said a score, answer or practice question seemed wrong. Five of those people described losing confidence.\n- Writing is a sensible starting point: In official 2024–25 data, it is the lowest average score for Indian candidates in both IELTS tests.\n- The Indian market is shrinking: I estimate about 240,000 IELTS tests in the year to June 2026, down from about 1.07 million three years earlier.\n\nThe reviews were sorted with AI assistance. I also used AI to simulate five interviews, which helped me test my questions. They are not evidence.",
+    audience:
+      "Primary target audience: Adults and working professionals in India who want to pursue higher education at colleges or universities, particularly overseas, and need to demonstrate their English proficiency through IELTS.",
+    strategy:
+      "### Trust before price\n\nWrong scores and misleading feedback can harm learner confidence. Cheap tools already exist, so I chose to explore differentiation through feedback that can be independently validated.\n\n### An AI coach, not a replacement for teachers\n\nTeachers offer trusted human guidance but can be slower and more expensive for frequent individual feedback.\n\nAt ₹799 for three months, a learner submitting 10 essays leaves about ₹80 per essay. This is a pricing and cost assumption, not validated unit economics.\n\nThe product explores AI-assisted feedback for repeated practice, with a self-check alternative if reliable AI feedback cannot be established.\n\n### Scores, with safeguards\n\nLearners expect scores, but inaccurate estimates can mislead them.\n\nWriting and Speaking estimates will be clearly marked as unofficial and remain disabled until they have been evaluated against trained examiners.\n\nReading and Listening can provide answer-level results and explanations, with their own validation requirements.",
+    mvp:
+      "The MVP covers all four IELTS skills while keeping the experience focused on identifying weaknesses and guiding improvement.",
+    testing:
+      "- Accuracy: Compare AI-generated feedback with appropriate answer keys and trained examiners before making accuracy claims.\n- Bias: Check whether assessment quality differs across first languages, accents and styles of English.\n- Privacy: Ask before storing written and recorded responses, and allow learners to delete their data.\n- Official results: Estimated scores are never presented as official IELTS results.\n- Skill-specific evaluation: Writing, Speaking, Reading and Listening require different evaluation methods. Success in one skill does not establish accuracy in another.",
+    metrics:
+      "These are proposed measures. There are no targets yet because there is no baseline.\n\n- Main measure: Learners who demonstrate improvement in a previously identified weakness in a subsequent assessment.\n\n### Supporting measures\n\n- Learners who successfully apply feedback in their next practice attempt.\n- Learners who return for another assessment.\n- Improvement in skill-specific performance across repeated attempts.\n- How useful learners say the feedback is.\n- Progress in resolving recurring weaknesses across the four skills.\n\n- Safety measure: Feedback or assessment results independently confirmed to be incorrect.\n\nI would not rely on the AI's own scores to prove improvement, because the product would be marking its own work. Independent evaluation is necessary.\n\nLong-term retention is also a weak measure for an exam-preparation product, since learners may stop using it once they pass their examination.",
+    future:
+      "The long-term vision is to evolve LanguageTest from an IELTS-focused assessment and coaching product into a multilingual language learning platform.\n\n### More language-learning goals\n\nSupport other English proficiency examinations and people learning English for education, work or everyday communication.\n\n### Additional languages\n\nExpand beyond English to languages such as Japanese, German, French and others.\n\n### A connected learner profile\n\nBuild towards a unified learner experience that tracks language proficiency, recurring weaknesses, recommendations and progress across multiple languages and skills.\n\nEach new language is a new product risk, not just a translation. It needs its own marking guide, appropriate evaluation methods and accuracy testing. Good results in English would not prove that the platform works in Japanese.\n\n### Current Status",
+  },
 };
 
 /** Pages that use their own headings, as [heading, side-menu label]. */
@@ -91,6 +111,15 @@ export const ANALYSIS_HEADINGS: Partial<Record<AnalysisId, Partial<Record<CaseSe
   },
   ugly: {
     testing: ["Testing & Experiments", "Testing"],
+  },
+  languagetest: {
+    research: ["What I Learned", "What I Learned"],
+    audience: ["Target Users", "Users"],
+    strategy: ["Key Decisions", "Decisions"],
+    mvp: ["First Version", "First Version"],
+    testing: ["Risks & Safeguards", "Risks"],
+    metrics: ["Success Metrics (Proposed)", "Metrics"],
+    future: ["Long-term Direction", "Direction"],
   },
 };
 

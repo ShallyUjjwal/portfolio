@@ -56,6 +56,12 @@ const BOTTLE: Sprite = ["..kk..", "..kk..", ".pppp.", "pppppp", "pwwwwp", "pwwww
 const REFILL: Sprite = ["..ggg...", ".g...ggg", "g.....gg", "g....g.g", "g.g....g", "gg.....g", "ggg...g.", "...ggg.."];
 const MIRROR: Sprite = [".yyyy.", "ybbbby", "ybwbby", "ybbbby", ".yyyy.", "..tt..", "..tt..", "..tt.."];
 
+/* LanguageTest: a marked essay, a pencil, a globe, a letter in a bubble */
+const ESSAY: Sprite = ["wwwwwww", "wkkkkkw", "wwwwwww", "wrrrwww", "wwwwwww", "wkkkkkw", "wwwwwww", "wkkkwww"];
+const PENCIL: Sprite = [".....pp.", "....yppp", "...yyyp.", "..yyyy..", ".yyyy...", "wyyy....", "wwy.....", "kw......"];
+const GLOBE: Sprite = ["..bbbb..", ".bggbbb.", "bgggbbgb", "bbggbggb", "bbbgbggb", "bbbbbgbb", ".bbgbbb.", "..bbbb.."];
+const LETTER: Sprite = ["vvvvvvvv", "vvvwwvvv", "vvwvvwvv", "vvwwwwvv", "vvwvvwvv", "vvvvvvvv", "..vv....", ".v......"];
+
 const SETS: Record<ProjectThemeId | AnalysisId, Sprite[]> = {
   niva: [PLANT, FLOWER, CAN, LEAF],
   eldercare: [HEART, HOUSE, PILL, KIT],
@@ -64,6 +70,7 @@ const SETS: Record<ProjectThemeId | AnalysisId, Sprite[]> = {
   swiggy: [BURGER, BAG, SCOOTER, PIN],
   duolingo: [BUBBLE, FLAME, BOOK, TROPHY],
   ugly: [LIPSTICK, BOTTLE, REFILL, MIRROR],
+  languagetest: [ESSAY, PENCIL, GLOBE, LETTER],
 };
 
 const COLS = 9;

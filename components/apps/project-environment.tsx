@@ -203,7 +203,7 @@ export function ProjectEnvironment({ themeId }: { themeId: ProjectThemeId | Anal
                 <p className="font-serif italic text-muted">Not written yet.</p>
               )}
               {themeId === "freebuff" && <FreebuffCards section={s.key} />}
-              {(themeId === "swiggy" || themeId === "duolingo" || themeId === "ugly") && <AnalysisCards id={themeId} section={s.key} />}
+              {(themeId === "swiggy" || themeId === "duolingo" || themeId === "ugly" || themeId === "languagetest") && <AnalysisCards id={themeId} section={s.key} />}
               {themeId === "niva" && s.key === "assistant" && <AssistantCards />}
               {themeId === "niva" && s.key === "metrics" && <MetricCards />}
               {themeId === "souly" && (s.key === "assistant" || s.key === "metrics") && <SoulyCards section={s.key} />}

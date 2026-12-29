@@ -65,6 +65,18 @@ export const CASE_STUDIES: CaseStudyCard[] = [
     live: "https://souly-frontend-5xo2.onrender.com",
   },
   {
+    id: "languagetest",
+    page: "/projects/languagetest",
+    title: "LanguageTest",
+    kicker: "Making language assessment more personalised, understandable and actionable",
+    kind: "Strategy",
+    summary:
+      "A concept for an AI-powered language coach that helps IELTS candidates identify recurring weaknesses across Listening, Reading, Writing and Speaking, practise targeted improvements, and check whether those weaknesses return. The first version focuses on IELTS candidates in India, with a long-term vision of supporting multiple languages and learning goals.",
+    evidence: "Practice case · simulated interviews · nothing built",
+    tags: ["Discovery", "AI strategy", "MVP"],
+    cover: { bg: "#23508f", ink: "#f2f7ff", accent: "#ffab91" },
+  },
+  {
     id: "eldercare",
     prd: true,
     title: "ElderCare",

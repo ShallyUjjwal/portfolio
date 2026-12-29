@@ -72,6 +72,15 @@ const DOODLES: Record<string, string[]> = {
     "M24 18a6 6 0 1 0 .1 0M24 18c-6-16 8-16 4 0M30 23c14-9 17 4 0 5M28 30c10 13-4 18-5 0M19 29c-13 10-18-3-1-6M19 20C7 9 19 2 22 18",
     SPARKLE,
   ],
+  // Fixing one writing mistake: marked essay, pencil, speech, globe, tick.
+  languagetest: [
+    "M10 6h28v36H10zM16 14h16M16 21h16M16 30l3-3 3 3 3-3 3 3 3-3M16 36h8",
+    "M34 6l8 8-26 26-10 2 2-10zM29 11l8 8",
+    BUBBLE,
+    "M24 6a18 18 0 1 0 .1 0M6 24h36M24 6c-12 10-12 26 0 36M24 6c12 10 12 26 0 36",
+    "M24 8a16 16 0 1 0 .1 0M16 24l6 6 11-12",
+    SPARKLE,
+  ],
 };
 
 // Where drawings sit in the tile: x, y, tilt. Each of the six appears twice or more.

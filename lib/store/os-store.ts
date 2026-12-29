@@ -231,6 +231,8 @@ export const useOSStore = create<OSStore>((set, get) => ({
   closeStartMenu: () => set({ isStartMenuOpen: false }),
 
   reboot: () => {
+    // Forget the earlier start-up, so it plays again like a first visit.
+    sessionStorage.removeItem("shally-booted");
     set({
       windows: createInitialWindows(),
       focusedWindowId: null,

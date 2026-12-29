@@ -15,13 +15,15 @@ export type IllustrationName =
   | "contact"
   | "settings"
   | "skills"
+  | "side-projects"
   | "niva"
   | "souly"
   | "eldercare"
   | "freebuff"
   | "swiggy"
   | "duolingo"
-  | "ugly";
+  | "ugly"
+  | "languagetest";
 
 const O = "#2b1d18";
 const CREAM = "#fff6e6";
@@ -84,6 +86,14 @@ const ART: Record<IllustrationName, ReactNode> = {
       <rect x="8" y="34" width="24" height="22" fill={SUN} />
       <rect x="32" y="34" width="24" height="22" fill={LEAF} />
       <rect x="20" y="12" width="24" height="22" fill={CORAL} />
+    </>
+  ),
+  // A code window.
+  "side-projects": (
+    <>
+      <rect x="6" y="10" width="52" height="44" fill={CREAM} />
+      <rect x="6" y="10" width="52" height="11" fill={PLUM} />
+      <path d="M22 30l-8 8 8 8M42 30l8 8-8 8M36 28l-8 20" fill="none" />
     </>
   ),
   settings: (
@@ -168,6 +178,16 @@ const ART: Record<IllustrationName, ReactNode> = {
       <path d="M46 42h11v18H46z" fill={PLUM} />
     </>
   ),
+  // An essay with one mistake marked, and a pencil.
+  languagetest: (
+    <>
+      <path d="M8 5h34v50H8z" fill={CREAM} />
+      <path d="M15 15h20M15 23h20M15 44h11" fill="none" stroke={BLUE} />
+      <path d="M15 34l3.500-3 3.500 3 3.500-3 3.500 3 3.500-3" fill="none" stroke={CORAL} strokeWidth="3.600" />
+      <path d="M52 20l8 6-20 28-10 4 2-10z" fill={SUN} />
+      <path d="M52 20l8 6-3.500 5-8-6z" fill={CORAL} />
+    </>
+  ),
 };
 
 export function Illustration({ name, className }: { name: IllustrationName; className?: string }) {
@@ -193,6 +213,7 @@ const WINDOW_ART: Record<WindowId, IllustrationName> = {
   contact: "contact",
   settings: "settings",
   skills: "skills",
+  "side-projects": "side-projects",
   "project-niva": "niva",
   "project-souly": "souly",
   "project-eldercare": "eldercare",
