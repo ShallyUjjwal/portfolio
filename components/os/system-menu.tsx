@@ -167,8 +167,8 @@ export function SystemMenu() {
           )}
         </div>
       ))}
-      <div className="ml-auto flex items-center gap-2 pr-1 text-[10px] uppercase tracking-wide text-muted">
-        <span aria-hidden title="Region">IND</span>
+      <div className="ml-auto flex items-center gap-2 whitespace-nowrap pr-1 text-[10px] uppercase tracking-wide text-muted">
+        <span aria-hidden title="Region" className="max-[359px]:hidden">IND</span>
         <SystemClock />
       </div>
     </header>

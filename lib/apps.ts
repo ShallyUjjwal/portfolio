@@ -43,6 +43,7 @@ export const APP_ORDER: WindowId[] = [
   "project-souly",
   "work",
   "about",
+  "skills",
   "settings",
   "resume",
   "contact",
@@ -52,8 +53,10 @@ export const APP_ORDER: WindowId[] = [
 export const DESKTOP_ORDER: WindowId[] = [
   "about",
   "work",
+  "skills",
   "resume",
   "contact",
+  "settings",
 ];
 
 function projectDef(
@@ -96,6 +99,18 @@ export const APPS: Record<WindowId, AppDefinition> = {
     defaultPosition: { x: 104, y: 36 },
     defaultSize: { width: 690, height: 580 },
   },
+  skills: {
+    id: "skills",
+    title: "SKILLS",
+    shortLabel: "SKILLS",
+    icon: "docs",
+    description: "My skills, as falling blocks.",
+    closedIcon: "/icons/skills-closed.svg",
+    openIcon: "/icons/skills-open.svg",
+    defaultPosition: { x: 200, y: 30 },
+    defaultSize: { width: 720, height: 600 },
+    chrome: "plain",
+  },
   about: {
     id: "about",
     title: "ABOUT.TXT",
@@ -124,8 +139,8 @@ export const APPS: Record<WindowId, AppDefinition> = {
     shortLabel: "CONTACT",
     icon: "mail",
     description: "Get in touch.",
-    defaultPosition: { x: 220, y: 330 },
-    defaultSize: { width: 440, height: 360 },
+    defaultPosition: { x: 220, y: 16 },
+    defaultSize: { width: 540, height: 540 },
   },
   settings: {
     id: "settings",

@@ -41,12 +41,26 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
 function Face({ face, side, interactive }: { face: BookFace | null; side: "left" | "right" | "single"; interactive?: boolean }) {
   const cloth = face?.kind === "cover" || face?.kind === "back";
   const gutter = side === "left" ? "to left" : "to right";
+  const sheet = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = sheet.current;
+    const content = el?.firstElementChild as HTMLElement | null | undefined;
+    if (!el || !content || cloth) return;
+    content.style.zoom = "1";
+    // Two passes: zooming out widens the lines, so the page gets shorter again.
+    let zoom = 1;
+    for (let pass = 0; pass < 2 && el.scrollHeight > el.clientHeight + 1; pass++) {
+      zoom = Math.max(0.74, zoom * (el.clientHeight / el.scrollHeight));
+      content.style.zoom = String(zoom);
+    }
+  });
+
   return (
     <div
       className={`relative h-full w-full ${cloth ? "book-cloth" : "book-paper"}`}
       inert={!interactive}
     >
-      <div className={`h-full ${interactive ? "overflow-y-auto [scrollbar-width:thin]" : "overflow-hidden"} select-text`}>{face?.node}</div>
+      <div ref={sheet} className={`h-full ${interactive ? "overflow-y-auto [scrollbar-width:thin]" : "overflow-hidden"} select-text`}>{face?.node}</div>
       {cloth ? (
         <span aria-hidden className="pointer-events-none absolute inset-4 rounded-sm border border-[#d8b77a]/60" />
       ) : (
@@ -88,6 +102,7 @@ function Reader({ faces: FACES, cloth, back: exit = { href: "/", label: "Desktop
 
   const stage = useRef<HTMLDivElement>(null);
   const book = useRef<HTMLDivElement>(null);
+  const flyer = useRef<HTMLDivElement>(null);
   const strips = useRef<(HTMLDivElement | null)[]>([]);
   const shadows = useRef<(HTMLSpanElement | null)[]>([]);
   const turn = useRef({ k: -1, p: 0, dir: 1, frame: 0, busy: false, peek: false });
@@ -115,13 +130,14 @@ function Reader({ faces: FACES, cloth, back: exit = { href: "/", label: "Desktop
       el.style.transform = `rotateY(${angle}deg)`;
       el.style.setProperty("--shade", String(0.34 * Math.abs(Math.sin((total * Math.PI) / 180))));
     }
+    if (flyer.current) flyer.current.style.opacity = single ? String(clamp((1 - p) * 2)) : "1";
     const lift = Math.sin(Math.PI * p);
     if (shadows.current[0]) shadows.current[0].style.opacity = String(lift * p);
     if (shadows.current[1]) shadows.current[1].style.opacity = String(lift * (1 - p));
     if (book.current) {
       book.current.style.transform = `translateX(${offset(t.k) + (offset(t.k + 1) - offset(t.k)) * p}%)`;
     }
-  }, [offset]);
+  }, [offset, single]);
 
   const settle = useCallback((end: 0 | 1) => {
     const t = turn.current;
@@ -435,7 +451,7 @@ function Reader({ faces: FACES, cloth, back: exit = { href: "/", label: "Desktop
                 </div>
 
                 {leaf !== null && (
-                  <div aria-hidden className="pointer-events-none absolute top-0 h-full [transform-style:preserve-3d]" style={{ left: single ? 0 : width, width, transform: "translateZ(1px)" }}>
+                  <div ref={flyer} aria-hidden className="pointer-events-none absolute top-0 h-full [transform-style:preserve-3d]" style={{ left: single ? 0 : width, width, transform: "translateZ(1px)" }}>
                     {strip(0)}
                   </div>
                 )}
@@ -450,9 +466,9 @@ function Reader({ faces: FACES, cloth, back: exit = { href: "/", label: "Desktop
       )}
 
       {!plain && (
-        <footer className="flex shrink-0 items-center justify-center gap-4 pb-3">
+        <footer className="flex shrink-0 items-center justify-center gap-1.5 pb-3 sm:gap-4">
           <button type="button" className={button} onClick={() => flip(false)} disabled={pos === 0}>← Previous</button>
-          <p aria-live="polite" className="min-w-32 text-center font-serif text-[13px] italic text-[#f1e2c0]">{label}</p>
+          <p aria-live="polite" className="min-w-20 text-center font-serif sm:min-w-32 text-[13px] italic text-[#f1e2c0]">{label}</p>
           <button type="button" className={button} onClick={() => flip(true)} disabled={pos === last}>Next →</button>
         </footer>
       )}

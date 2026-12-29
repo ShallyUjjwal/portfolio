@@ -1,15 +1,42 @@
-/**
- * Original Bliss-style wallpaper: blue sky, soft clouds, one big green hill.
- * (Drawn from scratch — not Microsoft's photograph.) Hidden when a solid
- * colour is chosen in Settings, via --wallpaper-opacity.
- */
+"use client";
+
+import { useEffect, useState } from "react";
+import { prefersReducedMotion } from "@/lib/gsap/reduced-motion";
+import { useOSStore } from "@/lib/store/os-store";
+import { PIXEL_SCENES } from "./pixel-scenes";
+
+const SLIDE_MS = 5000;
+
+/** The wallpaper chosen in Settings. By default the pixel scenes change at random, starting at the desk. */
 export function Wallpaper() {
+  const choice = useOSStore((s) => s.wallpaper);
+  const [turn, setTurn] = useState(0);
+
+  useEffect(() => {
+    if (choice !== "slideshow" || prefersReducedMotion()) return;
+    const timer = window.setInterval(() => {
+      // A random jump of at least one, so a scene never follows itself.
+      const jump = 1 + Math.floor(Math.random() * (PIXEL_SCENES.length - 1));
+      setTurn((t) => (t + jump) % PIXEL_SCENES.length);
+    }, SLIDE_MS);
+    return () => window.clearInterval(timer);
+  }, [choice]);
+
+  if (choice === "solid") return null;
+  if (choice === "hills") return <Hills />;
+  const { id, Scene } = PIXEL_SCENES.find((s) => s.id === choice) ?? PIXEL_SCENES[turn];
+  // Only the scene on show is mounted, so its animation starts from the beginning.
   return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute inset-0 z-0"
-      style={{ opacity: "var(--wallpaper-opacity, 1)" }}
-    >
+    <div key={id} aria-hidden data-wallpaper={id} className="px-fade-in pointer-events-none absolute inset-0 z-0">
+      <Scene />
+    </div>
+  );
+}
+
+/** Original Bliss-style scene: blue sky, soft clouds, one big green hill. */
+function Hills() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
       <svg
         viewBox="0 0 1440 900"
         preserveAspectRatio="xMidYMax slice"

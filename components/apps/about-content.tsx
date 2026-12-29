@@ -40,6 +40,7 @@ export function AboutContent() {
           </ul>
         )}
 
+
         <dl className="mt-6 flex flex-col gap-2 border-t-2 border-border pt-4 font-mono text-xs">
           {FIELDS.map((f) => (
             <div key={f.key} className="flex items-baseline gap-2">

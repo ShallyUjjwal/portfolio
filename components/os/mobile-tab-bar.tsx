@@ -33,7 +33,7 @@ export function MobileTabBar() {
             onClick={() => handleTaskbarClick(id)}
             aria-pressed={isActive}
             className={cn(
-              "flex flex-1 flex-col items-center justify-center gap-1 font-mono text-[9px] uppercase tracking-wide",
+              "flex min-w-0 flex-1 flex-col items-center justify-center gap-1 whitespace-nowrap font-mono text-[8px] uppercase tracking-normal min-[440px]:text-[9px] min-[440px]:tracking-wide",
               isActive ? "text-accent" : "text-muted",
             )}
           >
@@ -46,7 +46,7 @@ export function MobileTabBar() {
             >
               <AppIcon id={id} className="h-6 w-6" />
             </span>
-            {APPS[id].shortLabel}
+            {id === "work" ? <><span className="min-[440px]:hidden">Cases</span><span className="hidden min-[440px]:inline">{APPS[id].shortLabel}</span></> : APPS[id].shortLabel}
           </button>
         );
       })}
@@ -57,7 +57,7 @@ export function MobileTabBar() {
         aria-pressed={isStartMenuOpen}
         aria-haspopup="menu"
         className={cn(
-          "flex flex-1 flex-col items-center justify-center gap-1 font-mono text-[9px] uppercase tracking-wide",
+          "flex min-w-0 flex-1 flex-col items-center justify-center gap-1 whitespace-nowrap font-mono text-[8px] uppercase tracking-normal min-[440px]:text-[9px] min-[440px]:tracking-wide",
           isStartMenuOpen ? "text-accent" : "text-muted",
         )}
       >

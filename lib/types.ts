@@ -1,5 +1,6 @@
 export type WindowId =
   | "work"
+  | "skills"
   | "about"
   | "resume"
   | "contact"

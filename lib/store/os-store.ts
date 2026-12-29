@@ -30,6 +30,9 @@ interface OSStore {
   iconPositions: Partial<Record<WindowId, { x: number; y: number }>>;
   /** Desktop icon arrangement: "grid" (flowing grid) or "list" (single column). */
   desktopLayout: DesktopLayout;
+  /** "slideshow", a pixel scene id, "hills", or "solid" for a plain colour. */
+  wallpaper: string;
+  setWallpaper: (wallpaper: string) => void;
   setIconPosition: (id: WindowId, pos: { x: number; y: number }) => void;
   arrangeIcons: () => void;
   setDesktopLayout: (layout: DesktopLayout) => void;
@@ -113,6 +116,8 @@ export const useOSStore = create<OSStore>((set, get) => ({
   isStartMenuOpen: false,
   iconPositions: typeof window !== "undefined" ? getSavedPositions() : {},
   desktopLayout: "grid",
+  wallpaper: "slideshow",
+  setWallpaper: (wallpaper) => set({ wallpaper }),
 
   openWindow: (id) => {
     set((state) => {

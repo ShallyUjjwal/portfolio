@@ -29,7 +29,7 @@ function ControlButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="bevel-raised active:bevel-pressed flex h-[14px] w-[16px] items-center justify-center bg-background-secondary"
+      className="bevel-raised active:bevel-pressed flex h-[14px] w-[16px] items-center justify-center bg-background-secondary max-md:h-7 max-md:w-8"
     >
       {children}
     </button>

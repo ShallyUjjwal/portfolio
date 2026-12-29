@@ -1,5 +1,6 @@
 import { OSShell } from "@/components/os/os-shell";
 import { WorkContent } from "@/components/apps/work-content";
+import { SkillsContent } from "@/components/apps/skills-content";
 import { AboutContent } from "@/components/apps/about-content";
 import { ResumeContent } from "@/components/apps/resume-content";
 import { ContactContent } from "@/components/apps/contact-content";
@@ -10,6 +11,7 @@ export default function HomePage() {
     <OSShell
       appContent={{
         work: <WorkContent />,
+        skills: <SkillsContent />,
         about: <AboutContent />,
         resume: <ResumeContent />,
         contact: <ContactContent />,

@@ -30,7 +30,7 @@ function BlockView({ block: b }: { block: Block }) {
   }
   if (b.type === "para") return <p>{inline(b.text)}</p>;
   if (b.type === "quote") return <blockquote className="border-l-4 border-[#d9a441] bg-[#fff0a8]/50 px-3 py-2 italic">{inline(b.text)}</blockquote>;
-  if (b.type === "code") return <pre className="overflow-x-auto bg-black/5 p-2 font-mono text-[11px] leading-snug">{b.text}</pre>;
+  if (b.type === "code") return <pre className="overflow-x-auto bg-black/5 p-2 font-mono text-[11px] leading-snug whitespace-pre-wrap">{b.text}</pre>;
   if (b.type === "list") {
     const List = b.ordered ? "ol" : "ul";
     return (
@@ -83,7 +83,7 @@ export function prdFaces(pages: Block[][], title: string, kicker: string): BookF
       kind: "page",
       section: heading?.type === "heading" ? plainText(heading.text) : undefined,
       node: (
-        <div className="flex min-h-full flex-col gap-3 px-9 pb-6 pt-9 font-serif text-[13.5px] leading-relaxed text-[#2b2723]">
+        <div className="flex min-h-full flex-col gap-3 px-6 pb-5 pt-7 font-serif text-[13.5px] leading-relaxed text-[#2b2723] [overflow-wrap:anywhere] min-[761px]:px-9 max-[760px]:[&_table]:text-[11px] max-[760px]:[&_td]:px-1 max-[760px]:[&_th]:px-1">
           {blocks.map((b, j) => <BlockView key={j} block={b} />)}
           <p className="mt-auto pt-3 text-center text-[11px] italic text-[#8a6a4a]">{i + 1}</p>
         </div>

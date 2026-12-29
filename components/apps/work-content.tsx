@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils/cn";
 const FILTERS: ("All" | CaseKind)[] = ["All", "Build", "Analysis", "Strategy"];
 
 const BUTTON =
-  "bevel-raised active:bevel-pressed bg-background-secondary px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wide text-foreground hover:bg-elevated";
+  "tap bevel-raised active:bevel-pressed bg-background-secondary px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wide text-foreground hover:bg-elevated";
 
 /** The CASE STUDIES folder: a filterable shelf of covers. */
 export function WorkContent() {
@@ -47,7 +47,8 @@ export function WorkContent() {
 
 function Card({ study: c }: { study: CaseStudyCard }) {
   return (
-    <li className="bevel-raised group flex flex-col bg-surface p-1">
+    // "Open case" stretches over the card; the other buttons sit above it.
+    <li className="bevel-raised group relative flex flex-col bg-surface p-1">
       <div
         className="relative h-28 overflow-hidden"
         style={{ background: c.cover.bg, color: c.cover.ink }}
@@ -81,22 +82,22 @@ function Card({ study: c }: { study: CaseStudyCard }) {
         </ul>
         <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
           {c.page && (
-            <Link href={c.page} className={BUTTON}>
+            <Link href={c.page} className={cn(BUTTON, "after:absolute after:inset-0")}>
               Open case
             </Link>
           )}
           {c.prd && (
-            <Link href={`/prd/${c.id}`} className={BUTTON}>
+            <Link href={`/prd/${c.id}`} className={cn(BUTTON, "relative z-10")}>
               Read PRD
             </Link>
           )}
           {c.deck && (
-            <a href={c.deck} target="_blank" rel="noreferrer" className={BUTTON}>
-              {c.deck.endsWith(".pptx") ? "Download deck (PPT)" : "Read deck (PDF)"}
+            <a href={c.deck} target="_blank" rel="noreferrer" className={cn(BUTTON, "relative z-10")}>
+              {"Read deck (PDF)"}
             </a>
           )}
           {c.live && (
-            <a href={c.live} target="_blank" rel="noreferrer" className={BUTTON}>
+            <a href={c.live} target="_blank" rel="noreferrer" className={cn(BUTTON, "relative z-10")}>
               Live demo ↗
             </a>
           )}

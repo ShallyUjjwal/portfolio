@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { notFound } from "next/navigation";
@@ -10,6 +11,13 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return CASE_STUDIES.filter((c) => c.prd).map((c) => ({ id: c.id }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const study = CASE_STUDIES.find((c) => c.id === id && c.prd);
+  if (!study) return {};
+  return { title: `${study.title} PRD`, description: `Product requirements document for ${study.title}: ${study.kicker}.` };
 }
 
 export default async function PrdPage({ params }: { params: Promise<{ id: string }> }) {

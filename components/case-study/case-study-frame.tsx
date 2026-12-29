@@ -1,12 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type ReactNode } from "react";
-import { PROJECT_THEMES, type ProjectThemeId } from "@/lib/project-themes";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
+import { ProductBackdrop } from "@/components/case-study/product-backdrop";
+import type { AnalysisId } from "@/lib/case-content/analysis";
+import { CASE_STUDIES } from "@/lib/case-studies";
+import { isProjectThemeId, PROJECT_THEMES, type ProjectThemeId } from "@/lib/project-themes";
 import { animateFrameIn, animateCaseContent } from "@/lib/motion/motion-system";
 
 interface CaseStudyFrameProps {
-  themeId: ProjectThemeId;
+  themeId: ProjectThemeId | AnalysisId;
   children: ReactNode;
 }
 
@@ -20,9 +24,26 @@ interface CaseStudyFrameProps {
  * design — inspired by early-web browsers, not a copy.
  */
 export function CaseStudyFrame({ themeId, children }: CaseStudyFrameProps) {
-  const theme = PROJECT_THEMES[themeId];
+  const address = isProjectThemeId(themeId) ? PROJECT_THEMES[themeId].address : `http://shally.os/${themeId}`;
   const frameRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+
+  const pages = CASE_STUDIES.filter((c) => c.page);
+  const next = pages[(pages.findIndex((c) => c.id === themeId) + 1) % pages.length];
+  const tint = CASE_STUDIES.find((c) => c.id === themeId)!.cover.bg;
+
+  // A visitor who landed here directly has nothing to go back to.
+  const goBack = () => (window.history.length > 1 ? window.history.back() : router.push("/work"));
+
+  // Jumping to a section must not add a history step, or Back appears to do nothing.
+  const jumpToSection = (e: MouseEvent) => {
+    const link = (e.target as Element).closest('a[href^="#"]');
+    const target = link && document.getElementById(link.getAttribute("href")!.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView();
+  };
 
   useEffect(() => {
     if (frameRef.current) void animateFrameIn(frameRef.current);
@@ -38,12 +59,12 @@ export function CaseStudyFrame({ themeId, children }: CaseStudyFrameProps) {
       {/* Browser toolbar — early-web chrome, OS palette */}
       <div className="flex shrink-0 items-center gap-2 border-b-2 border-border px-2 py-1.5 text-[11px]">
         <div className="flex items-center gap-1">
-          <NavButton label="Back" onClick={() => window.history.back()}>
+          <NavButton label="Back" onClick={goBack}>
             <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden>
               <path d="M8 1 3 6l5 5" fill="none" stroke="currentColor" strokeWidth="2" />
             </svg>
           </NavButton>
-          <NavButton label="Forward" onClick={() => window.history.forward()}>
+          <NavButton label={`Next case study: ${next.title}`} onClick={() => router.push(next.page!)}>
             <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden>
               <path d="M4 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" />
             </svg>
@@ -56,7 +77,7 @@ export function CaseStudyFrame({ themeId, children }: CaseStudyFrameProps) {
         </div>
         <div className="flex min-w-0 flex-1 items-center gap-2 border-2 border-border bg-well px-2 py-1 text-[11px]">
           <span className="inline-block h-2 w-2 shrink-0 bg-accent" aria-hidden />
-          <span className="truncate">{theme.address}</span>
+          <span className="truncate">{address}</span>
         </div>
         <Link
           href="/"
@@ -67,8 +88,11 @@ export function CaseStudyFrame({ themeId, children }: CaseStudyFrameProps) {
       </div>
 
       {/* The case study content lives here — the ONLY scrolling region */}
-      <div className="relative min-h-0 flex-1">
-        <main ref={contentRef} className="relative z-10 h-full overflow-y-auto overflow-x-hidden">
+      {/* A size container, so sticky side columns can measure it in cqh. */}
+      <div className="relative min-h-0 flex-1 [container-type:size]">
+        {/* Stays put while the page scrolls over it. */}
+        <ProductBackdrop id={themeId} color={tint} />
+        <main ref={contentRef} onClick={jumpToSection} className="relative z-10 h-full overflow-y-auto overflow-x-hidden [scrollbar-width:none]!">
           {children}
         </main>
       </div>
@@ -79,7 +103,7 @@ export function CaseStudyFrame({ themeId, children }: CaseStudyFrameProps) {
           <span className="inline-block h-1.5 w-1.5 bg-accent" aria-hidden />
           READY.
         </span>
-        <span className="opacity-70">{theme.address}</span>
+        <span className="opacity-70">{address}</span>
         <span className="ml-auto opacity-70">SHALLY OS 1.0</span>
       </div>
     </div>
@@ -101,7 +125,7 @@ function NavButton({
       aria-label={label}
       title={label}
       onClick={onClick}
-      className="flex h-6 w-6 items-center justify-center border-2 border-border bg-surface text-foreground transition-colors hover:bg-elevated"
+      className="flex h-7 w-7 items-center justify-center border-2 border-border bg-surface text-foreground transition-colors hover:bg-elevated"
     >
       {children}
     </button>

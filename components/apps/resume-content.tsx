@@ -1,4 +1,6 @@
-import { CERTIFICATES, EDUCATION, EXPERIENCE, PROFILE, SKILLS } from "@/lib/profile";
+import { CERTIFICATES, EDUCATION, EXPERIENCE, PROFILE } from "@/lib/profile";
+import { PhoneReveal } from "@/components/apps/phone-reveal";
+import { SKILL_GROUPS } from "@/lib/skills";
 
 function H({ children }: { children: React.ReactNode }) {
   return (
@@ -14,6 +16,15 @@ export function ResumeContent() {
       <header>
         <p className="font-mono text-[11px] uppercase tracking-wide text-muted">resume</p>
         <h2 className="font-serif text-xl font-medium text-foreground">{PROFILE.name}</h2>
+        {PROFILE.contact
+          .filter((c) => c.href.startsWith("mailto:"))
+          .map((c) => (
+            <a key={c.href} href={c.href} className="tap w-fit py-1 font-mono text-[12px] text-foreground underline [overflow-wrap:anywhere]">
+              {c.href.slice("mailto:".length)}
+            </a>
+          ))}
+        {/* Appears once PROFILE.phone is filled in. */}
+        <ul className="font-mono text-[12px]"><PhoneReveal /></ul>
       </header>
 
       {PROFILE.resumeUrl && (
@@ -54,9 +65,9 @@ export function ResumeContent() {
 
       <section className="flex flex-col gap-2">
         <H>Core skills</H>
-        {SKILLS.map((k) => (
-          <p key={k.group} className="font-serif text-[14px] leading-relaxed text-foreground/90">
-            <span className="font-semibold">{k.group}:</span> {k.items}
+        {SKILL_GROUPS.map((k) => (
+          <p key={k.name} className="font-serif text-[14px] leading-relaxed text-foreground/90">
+            <span className="font-semibold">{k.name}:</span> {k.skills.join(", ")}
           </p>
         ))}
       </section>

@@ -40,7 +40,7 @@ export function animateFrameIn(el: HTMLElement): gsap.core.Timeline {
 export function animateCaseContent(el: HTMLElement): gsap.core.Timeline {
   const reduced = prefersReducedMotion();
   const tl = gsap.timeline();
-  if (reduced) {
+  if (reduced || window.matchMedia("(max-width: 1023px)").matches) {
     tl.set(el.querySelectorAll("[data-cs-reveal]"), { opacity: 1, y: 0 });
     return tl;
   }

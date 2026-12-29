@@ -14,7 +14,7 @@ export function BootScreen({ onComplete }: BootScreenProps) {
 
   useGSAP(
     () => {
-      if (prefersReducedMotion()) {
+      if (prefersReducedMotion() || sessionStorage.getItem("shally-booted")) {
         onComplete();
         return;
       }
@@ -22,13 +22,22 @@ export function BootScreen({ onComplete }: BootScreenProps) {
       const el = containerRef.current;
       if (!el) return;
 
+      const finish = () => {
+        sessionStorage.setItem("shally-booted", "1");
+        onComplete();
+      };
+      // Any click or key press goes straight to the desktop.
+      const skip = () => finish();
+      window.addEventListener("pointerdown", skip);
+      window.addEventListener("keydown", skip);
+
       const tl = gsap.timeline({
         onComplete: () => {
           gsap.to(el, {
             opacity: 0,
             duration: 0.25,
             ease: "power2.inOut",
-            onComplete,
+            onComplete: finish,
           });
         },
       });
@@ -51,6 +60,11 @@ export function BootScreen({ onComplete }: BootScreenProps) {
       tl.call(() => setProgressStep(2), undefined, 1.33);
       tl.to("[data-step='10']", { opacity: 1, duration: 0.01 }, 1.4);
       tl.to({}, { duration: 0.1 }, 1.5); // hold at 1500ms before fade
+
+      return () => {
+        window.removeEventListener("pointerdown", skip);
+        window.removeEventListener("keydown", skip);
+      };
     },
     { scope: containerRef },
   );

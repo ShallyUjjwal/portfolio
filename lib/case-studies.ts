@@ -19,6 +19,10 @@ export interface CaseStudyCard {
   page?: string;
   /** Slide deck (PDF or PPTX) in public/case-studies/. */
   deck?: string;
+  /** AI feature walkthrough deck in public/case-studies/. */
+  walkthrough?: string;
+  /** Extra buttons on the case page, as [label, URL]. */
+  links?: [label: string, href: string][];
   live?: string;
   /** Has content/prd/<id>.md, read in the book at /prd/<id>. */
   prd?: boolean;
@@ -29,26 +33,33 @@ export const CASE_STUDIES: CaseStudyCard[] = [
     id: "niva",
     prd: true,
     title: "NIVA",
-    kicker: "Plant & garden marketplace",
+    kicker: "Hyperlocal Plant & Garden Marketplace",
     kind: "Build",
     summary:
-      "A hyperlocal marketplace connecting apartment residents with approved nearby nurseries: browse stock, order and book garden services, with an AI assistant built on RAG and tool calling.",
+      "A two-sided marketplace connecting apartment residents with trusted neighbourhood nurseries. Customers can discover nearby plants, check availability, place orders and access garden services, supported by an AI-powered plant assistant.",
     evidence: "Live MVP · some features still partial",
     tags: ["RAG", "Tool calling", "React", "PostgreSQL"],
     cover: { bg: "#2f5d46", ink: "#f4efdf", accent: "#e2b83f" },
     page: "/projects/niva",
     deck: "/case-studies/niva-prd-deck.pdf",
+    walkthrough: "/case-studies/niva-ai-agent-walkthrough.pdf",
     live: "https://niva-yssi.onrender.com/#/",
   },
   {
     id: "souly",
     prd: true,
-    title: "Souly",
-    kicker: "AI-powered data analyst",
+    deck: "/case-studies/souly-deck.pdf",
+    title: "Souly AI",
+    links: [
+      ["Architecture Documentation", "https://github.com/ShallyUjjwal/souly/blob/main/docs/architecture/ARCHITECTURE.md"],
+      ["AI Evaluation Documentation", "https://github.com/ShallyUjjwal/souly/blob/main/docs/testing/EVALUATION.md"],
+      ["GitHub Repository", "https://github.com/ShallyUjjwal/souly"],
+    ],
+    kicker: "AI-Powered Business Intelligence & Analytics Workspace",
     kind: "Build",
     summary:
-      "Upload a dataset, ask a question in plain English, and get SQL-based insights, with SQL validation, AI evaluation and monitoring.",
-    evidence: "Independent project",
+      "An AI-powered analytics platform that helps business users turn spreadsheets into meaningful, verifiable insights. Users can upload datasets, ask questions in plain English, explore results and create reports without manually writing SQL.",
+    evidence: "MVP done · other features in implementation",
     tags: ["SQL", "LLM", "Evaluation"],
     cover: { bg: "#4b3a7a", ink: "#f4efff", accent: "#7fd4ff" },
     page: "/projects/souly",
@@ -57,63 +68,76 @@ export const CASE_STUDIES: CaseStudyCard[] = [
     id: "eldercare",
     prd: true,
     title: "ElderCare",
-    kicker: "Family & caregiver coordination",
+    kicker: "Family Care Coordination Platform",
     kind: "Build",
     summary:
-      "One shared record of everyday care for a family, the older relative and the caregiver: medicines, appointments, tasks and messages.",
+      "A care-coordination application that gives a family, their older relative and the caregiver one shared record of everyday care: medicines, appointments, visits, tasks and messages.",
     evidence: "MVP built and tested locally · not deployed",
     tags: ["React", "Express", "PostgreSQL"],
     cover: { bg: "#2f7a72", ink: "#f2fbf9", accent: "#ffb4a2" },
     page: "/projects/eldercare",
-    deck: "/case-studies/eldercare-deck.pptx",
+    deck: "/case-studies/eldercare-deck.pdf",
+    links: [
+      ["Architecture Documentation", "https://github.com/ShallyUjjwal/eldercare/blob/master/docs/ARCHITECTURE.md"],
+      ["Testing Documentation", "https://github.com/ShallyUjjwal/eldercare/blob/master/docs/TESTING.md"],
+      ["GitHub Repository", "https://github.com/ShallyUjjwal/eldercare"],
+    ],
   },
   {
     id: "freebuff",
+    page: "/projects/freebuff",
     prd: true,
     title: "Freebuff",
     kicker: "AI agent change management",
     kind: "Analysis",
     summary:
-      "A teardown of an AI workspace used daily, proposing a better way to review, keep or revert what the agent changed.",
+      "A product teardown of an AI workspace, exploring how users can inspect, review and recover from changes made by an AI agent.",
     evidence: "One-user evaluation · proposed concepts",
     tags: ["Teardown", "Usability", "PRD"],
     cover: { bg: "#1f2933", ink: "#e8f1f8", accent: "#5ee08a" },
     deck: "/case-studies/freebuff-change-management.pdf",
+    links: [["GitHub Repository", "https://github.com/ShallyUjjwal/rca/tree/main/freebuff"]],
   },
   {
     id: "swiggy",
+    page: "/projects/swiggy",
     title: "Swiggy RCA",
     kicker: "Why are repeat orders falling?",
     kind: "Analysis",
     summary:
-      "An 18% drop in repeat orders in Bengaluru, worked through with segmentation, a delivery funnel and a root-cause tree.",
+      "An 18% decline in repeat orders in Bengaluru, investigated through customer segmentation, delivery-funnel analysis and root-cause mapping.",
     evidence: "Practice case · illustrative numbers",
     tags: ["Root cause", "Funnel", "Metrics"],
-    cover: { bg: "#e8702a", ink: "#fff8f1", accent: "#1f2933" },
+    cover: { bg: "#e8702a", ink: "#fff8f1", accent: "#ffd9ac" },
     deck: "/case-studies/swiggy-repeat-orders-rca.pdf",
+    links: [["GitHub Repository", "https://github.com/ShallyUjjwal/rca/tree/main/root-cause-analysis"]],
   },
   {
     id: "duolingo",
+    page: "/projects/duolingo",
     title: "Duolingo RCA",
     kicker: "Why do new users drop out?",
     kind: "Analysis",
     summary:
-      "Onboarding completion fell from 46% to 33%. Ruling out causes, reading the A/B test and planning a fix one change at a time.",
+      "An investigation into an onboarding completion decline from 46% to 33%, using segmentation, experiment analysis and funnel diagnosis to identify potential friction and propose a testable solution.",
     evidence: "Practice case · illustrative numbers",
     tags: ["A/B test", "Onboarding", "RCA"],
-    cover: { bg: "#46a302", ink: "#f6ffe9", accent: "#ffe14d" },
+    cover: { bg: "#2b6404", ink: "#f6ffe9", accent: "#ffe14d" },
     deck: "/case-studies/duolingo-onboarding-rca.pdf",
+    links: [["GitHub Repository", "https://github.com/ShallyUjjwal/rca/tree/main/onboarding"]],
   },
   {
     id: "ugly",
+    page: "/projects/ugly",
     title: "UGLY",
     kicker: "Beauty before beauty standards",
     kind: "Strategy",
     summary:
-      "A 0-to-1 beauty brand, from discovery to go-to-market: products worth using and cases worth keeping, with refills.",
+      "A conceptual 0-to-1 beauty brand strategy, from discovery to go-to-market: distinctive beauty products designed to be kept, with refillable formats that reduce the need to replace the packaging.",
     evidence: "Conceptual · no interviews or tests run",
     tags: ["Brand", "Pricing", "Go-to-market"],
     cover: { bg: "#9c3d2a", ink: "#fbeee2", accent: "#d9a441" },
     deck: "/case-studies/ugly-product-strategy.pdf",
+    links: [["GitHub Repository", "https://github.com/ShallyUjjwal/rca/tree/main/product-strategy-case-study"]],
   },
 ];

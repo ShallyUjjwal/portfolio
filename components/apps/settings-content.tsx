@@ -4,9 +4,12 @@ import { useState } from "react";
 import { useOSStore } from "@/lib/store/os-store";
 import { cn } from "@/lib/utils/cn";
 import { applyCrt, readCrtPreference } from "@/lib/crt/effect";
+import { PIXEL_SCENES } from "@/components/os/pixel-scenes";
 
 const WALLPAPERS = [
-  { name: "Green Hills", color: "#5a9be0", textColor: "#ffffff", illustrated: true },
+  { name: "Slideshow", color: "#5a5590", textColor: "#ffffff", scene: "slideshow" },
+  ...PIXEL_SCENES.map((s) => ({ name: s.name, color: s.color, textColor: "#ffffff", scene: s.id })),
+  { name: "Green Hills", color: "#5a9be0", textColor: "#ffffff", scene: "hills" },
   { name: "Classic Teal", color: "#008080", textColor: "#ffffff" },
   { name: "Win98 Navy", color: "#000080", textColor: "#ffffff" },
   { name: "Cyber Purple", color: "#2e1065", textColor: "#c084fc" },
@@ -22,18 +25,19 @@ export function SettingsContent() {
   const arrangeIcons = useOSStore((s) => s.arrangeIcons);
   const reboot = useOSStore((s) => s.reboot);
 
-  const [currentBg, setCurrentBg] = useState<string>("#5a9be0");
+  const wallpaper = useOSStore((s) => s.wallpaper);
+  const setWallpaper = useOSStore((s) => s.setWallpaper);
+  const [solidName, setSolidName] = useState("");
+  const currentBg = WALLPAPERS.find((w) => ("scene" in w ? w.scene === wallpaper : wallpaper === "solid" && w.name === solidName))?.name;
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [crtOn, setCrtOn] = useState<boolean>(() => readCrtPreference());
 
-  const applyWallpaper = (color: string) => {
-    setCurrentBg(color);
-    const wp = WALLPAPERS.find((w) => w.color === color);
-    document.documentElement.style.setProperty("--background", color);
-    document.documentElement.style.setProperty(
-      "--wallpaper-opacity",
-      wp && "illustrated" in wp ? "1" : "0",
-    );
+  const applyWallpaper = (name: string) => {
+    setSolidName(name);
+    const wp = WALLPAPERS.find((w) => w.name === name)!;
+    const root = document.documentElement.style;
+    root.setProperty("--background", wp.color);
+    setWallpaper(("scene" in wp && wp.scene) || "solid");
   };
 
   return (
@@ -92,10 +96,10 @@ export function SettingsContent() {
                   <button
                     key={wp.name}
                     type="button"
-                    onClick={() => applyWallpaper(wp.color)}
+                    onClick={() => applyWallpaper(wp.name)}
                     className={cn(
                       "flex flex-col items-center gap-1.5 p-2 bevel-raised active:bevel-pressed",
-                      currentBg === wp.color && "ring-2 ring-titlebar-active bg-blue-50",
+                      currentBg === wp.name && "ring-2 ring-titlebar-active bg-blue-50",
                     )}
                   >
                     <div

@@ -14,6 +14,7 @@ export type IllustrationName =
   | "resume"
   | "contact"
   | "settings"
+  | "skills"
   | "niva"
   | "souly"
   | "eldercare"
@@ -75,6 +76,14 @@ const ART: Record<IllustrationName, ReactNode> = {
       <path d="M7 19l25 20 25-20" fill="none" />
       <path d="M7 50l18-17M57 50L39 33" fill="none" />
       <path d="M47 18c-8-5-12-10-8-14 3-3 7-1 8 2 1-3 5-5 8-2 4 4 0 9-8 14z" fill={CORAL} />
+    </>
+  ),
+  // Three stacked blocks.
+  skills: (
+    <>
+      <rect x="8" y="34" width="24" height="22" fill={SUN} />
+      <rect x="32" y="34" width="24" height="22" fill={LEAF} />
+      <rect x="20" y="12" width="24" height="22" fill={CORAL} />
     </>
   ),
   settings: (
@@ -183,6 +192,7 @@ const WINDOW_ART: Record<WindowId, IllustrationName> = {
   resume: "resume",
   contact: "contact",
   settings: "settings",
+  skills: "skills",
   "project-niva": "niva",
   "project-souly": "souly",
   "project-eldercare": "eldercare",

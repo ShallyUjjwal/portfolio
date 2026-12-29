@@ -467,3 +467,209 @@ html:not([data-crt="off"]) .glass-screen-content {
 @media (prefers-reduced-motion: reduce) {
   .book-float { animation: none; }
 }
+
+/* ---- Vinyl stickers on the case pages ---- */
+.sticker {
+  position: relative;
+  border: 4px solid #fffdf6;
+  border-radius: 7px;
+  /* Gloss band over paper grain, over the inline colour. */
+  background-image:
+    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.55) 45%, rgba(255, 255, 255, 0.08) 55%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .15 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 260% 100%, 120px 120px;
+  background-position: 100% 0, 0 0;
+  box-shadow:
+    0 0 0 1px rgba(60, 40, 20, 0.18),
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 8px 14px -6px rgba(0, 0, 0, 0.45);
+  transition: translate 0.25s ease, scale 0.15s ease, box-shadow 0.25s ease, background-position 0.7s ease;
+}
+.sticker:hover {
+  translate: 0 -5px;
+  background-position: 0 0, 0 0;
+  box-shadow:
+    0 0 0 1px rgba(60, 40, 20, 0.18),
+    0 3px 5px rgba(0, 0, 0, 0.2),
+    0 22px 26px -10px rgba(0, 0, 0, 0.55);
+}
+.sticker:active {
+  scale: 0.97;
+}
+/* The peeled corner: page underneath, then the pale back of the sticker. */
+.sticker::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 15px;
+  height: 15px;
+  border-top-left-radius: 7px;
+  background: linear-gradient(315deg, var(--page, #3a2f26) 0 50%, #fffdf6 50%, #e4dcc8 72%, #b9ae95 100%);
+  box-shadow: -3px -3px 6px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  transition: width 0.3s ease, height 0.3s ease;
+}
+.sticker:hover::after {
+  width: 34px;
+  height: 34px;
+}
+.sticker-round {
+  border-radius: 9999px;
+}
+.sticker-round::after {
+  display: none;
+}
+/* A strip of see-through tape with torn ends. */
+.sticker-tape {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 62px;
+  height: 20px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(240, 225, 170, 0.55) 45%, rgba(225, 205, 145, 0.6));
+  clip-path: polygon(0 8%, 7% 0, 100% 0, 94% 28%, 100% 52%, 93% 76%, 100% 100%, 5% 100%, 0 74%, 6% 50%);
+}
+/* Die-cut shapes: a white vinyl rim that follows the outline. */
+.sticker-cut {
+  filter: drop-shadow(2px 0 0 #fffdf6) drop-shadow(-2px 0 0 #fffdf6) drop-shadow(0 2px 0 #fffdf6) drop-shadow(0 -2px 0 #fffdf6)
+    drop-shadow(1px 5px 4px rgba(0, 0, 0, 0.4));
+  transition: scale 0.2s ease, translate 0.2s ease;
+}
+.sticker-cut:hover {
+  scale: 1.18;
+  translate: 0 -4px;
+  animation: sticker-wobble 0.5s ease;
+}
+@keyframes sticker-wobble {
+  25% { transform: rotate(9deg); }
+  60% { transform: rotate(-7deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticker, .sticker::after, .sticker-cut { transition: none; }
+  .sticker-cut:hover { animation: none; }
+}
+
+/* ---- Phones: finger-sized controls ---- */
+@media (max-width: 767px) {
+  .menu-item {
+    min-height: 36px;
+  }
+  .tap {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Text always stays on its sticker. */
+.sticker {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* Peel and drag (mouse and pen). */
+.sticker-drag {
+  position: relative;
+}
+@media (pointer: fine) {
+  .sticker-drag {
+    cursor: grab;
+    user-select: none;
+  }
+}
+.sticker-drag[data-dragging] {
+  z-index: 40;
+  cursor: grabbing;
+  user-select: none;
+}
+.sticker-drag[data-dragging] .sticker {
+  scale: 1.07;
+  translate: 0 -8px;
+  box-shadow:
+    0 0 0 1px rgba(60, 40, 20, 0.18),
+    0 30px 34px -12px rgba(0, 0, 0, 0.55);
+}
+.sticker-drag[data-dragging] .sticker::after {
+  width: 48px;
+  height: 48px;
+}
+
+/* Pixel desk wallpaper: stepped motion so it moves like sprite animation. */
+@media (prefers-reduced-motion: no-preference) {
+  .px-drift { animation: px-drift 90s steps(360) infinite; }
+  .px-far { animation-duration: 140s; animation-delay: -60s; }
+  .px-farthest { animation-duration: 190s; animation-delay: -150s; }
+  .px-twinkle { animation: px-twinkle 2.6s steps(1) infinite; }
+  .px-breathe { animation: px-hop 3.2s steps(1) infinite; }
+  .px-blink { animation: px-twinkle 4.4s steps(1) infinite; }
+  .px-tap { animation: px-hop 0.36s steps(1) infinite; }
+  .px-sway { animation: px-sway 3.6s steps(1) infinite; }
+  .px-tail { animation: px-hop 1.8s steps(1) infinite; }
+  .px-steam { animation: px-steam 2.4s steps(6) infinite; }
+  .px-bar { animation: px-bar 3s steps(4) infinite alternate; transform-box: fill-box; transform-origin: bottom; }
+  .px-late { animation-delay: -1.2s; }
+  .px-tap.px-late { animation-delay: -0.18s; }
+}
+@keyframes px-drift { from { transform: translateX(-280px); } to { transform: translateX(320px); } }
+@keyframes px-twinkle { 0%, 100% { opacity: 1; } 92% { opacity: 0.15; } }
+@keyframes px-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(1px); } }
+@keyframes px-sway { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(1px); } }
+@keyframes px-steam { from { transform: translateY(2px); opacity: 0.9; } to { transform: translateY(-6px); opacity: 0; } }
+@keyframes px-bar { from { transform: scaleY(0.55); } to { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .px-fall { animation: px-fall 0.9s steps(6) infinite; }
+  .px-fall.px-late { animation-delay: -0.45s; }
+  .px-float { animation: px-float 3s steps(6) infinite alternate; }
+  .px-flutter { animation: px-float 1.4s steps(4) infinite alternate; }
+  .px-dash { animation: px-dash 1.6s steps(7) infinite; }
+}
+@keyframes px-fall { from { transform: translateY(-3px); } to { transform: translateY(9px); opacity: 0; } }
+@keyframes px-float { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+@keyframes px-dash { to { stroke-dashoffset: -14; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .px-wave { animation: px-wave 0.8s steps(1) infinite; }
+}
+@keyframes px-wave { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(1px, -2px); } }
+
+/* Alien scene: fly over, beam her up, bring her back. Both share one 5s loop. */
+@media (prefers-reduced-motion: no-preference) {
+  .px-ufo { animation: px-ufo 5s ease-in-out infinite; }
+  .px-beam { animation: px-beam 5s steps(1) infinite; }
+  .px-abducted { animation: px-abducted 5s linear infinite; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes px-ufo {
+  0%, 15%, 95%, 100% { transform: translate(0, 0); }
+  30%, 62% { transform: translate(-110px, 0); }
+  68% { transform: translate(-110px, -8px); }
+  74%, 86% { transform: translate(-110px, 0); }
+}
+@keyframes px-beam { 0% { opacity: 0; } 32% { opacity: 1; } 58% { opacity: 0; } 72% { opacity: 1; } 87% { opacity: 0; } }
+@keyframes px-abducted {
+  0%, 34% { transform: translateY(0) scale(1); opacity: 1; }
+  54% { transform: translateY(-70px) scale(0.3); opacity: 1; }
+  56%, 72% { transform: translateY(-70px) scale(0.3); opacity: 0; }
+  74% { transform: translateY(-70px) scale(0.3); opacity: 1; }
+  86%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .px-fade-in { animation: px-fade-in 0.5s ease-out; }
+}
+@keyframes px-fade-in { from { opacity: 0.2; } }
+
+/* Skills folder: bricks fall in steps, like a sprite, and lines settle the same way. */
+@media (prefers-reduced-motion: no-preference) {
+  .px-brick { animation: px-brick 0.18s steps(5); transition: bottom 0.14s steps(3); }
+}
+@keyframes px-brick { from { transform: translateY(var(--fall)); } }
+
+/* Contact: still scrolls on short screens, without showing a scrollbar. */
+[data-contact],
+:has(> [data-contact]) {
+  scrollbar-width: none !important;
+}
