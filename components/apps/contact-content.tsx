@@ -28,7 +28,7 @@ export function ContactContent() {
                 rel="noopener noreferrer"
                 className="tap min-w-0 break-all font-bold text-accent underline hover:no-underline"
               >
-                {c.href.replace(/^(mailto:|tel:|https?:\/\/)/, "")}
+                {c.text ?? c.href.replace(/^(mailto:|tel:|https?:\/\/)/, "")}
               </a>
             </li>
           ))}

@@ -8,6 +8,8 @@ export interface ContactLink {
   label: string;
   /** Full URL, or mailto: link. */
   href: string;
+  /** Shorter text to show in place of the address. */
+  text?: string;
 }
 
 export interface ExperienceItem {
@@ -79,7 +81,7 @@ export const PROFILE = {
   formKey: "",
 
   /** Shown on Contact, in this order. */
-  contact: [{ label: "Email", href: "mailto:shellyujjwal1701@gmail.com" }, { label: "LinkedIn", href: "https://www.linkedin.com/in/shally-ujjwal-83056b219/" }, { label: "GitHub", href: "https://github.com/ShallyUjjwal" }] as ContactLink[],
+  contact: [{ label: "Email", href: "mailto:shallyujjwall@gmail.com" }, { label: "LinkedIn", href: "https://www.linkedin.com/in/shally-ujjwal-83056b219/", text: "linkedin.com/shally-ujjwal" }, { label: "GitHub", href: "https://github.com/ShallyUjjwal" }] as ContactLink[],
 
   /** The downloadable resume in public/. Replace the file to update it. */
   resumeUrl: "/shally-ujjwal-resume.pdf",
